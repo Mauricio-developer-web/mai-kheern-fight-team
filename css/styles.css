@@ -1,0 +1,1286 @@
+/* =========================
+   Mai Kheern Fight Team
+   styles.css
+   ========================= */
+
+/* Reset básico */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #0b0b0f;
+  color: #f5f5f7;
+  line-height: 1.6;
+}
+
+/* Variables */
+:root{
+  --bg: #0b0b0f;
+  --panel: #101018;
+  --panel2: #0e0e14;
+  --text: #f5f5f7;
+  --muted: #b7b7c2;
+  --red: #e10600;
+  --red2: #ff2a2a;
+  --line: rgba(255,255,255,0.08);
+  --shadow-red: 0 0 28px rgba(225, 6, 0, 0.25);
+  --radius: 16px;
+  --radius2: 22px;
+}
+
+/* Utilidades */
+.container{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+a { color: inherit; text-decoration: none; }
+.txt-red { color: var(--red); }
+
+/* Botones */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn--primary{
+  background: var(--red);
+  color: #fff;
+  box-shadow: var(--shadow-red);
+}
+.btn--primary:hover{
+  background: var(--red2);
+  transform: translateY(-1px);
+}
+.btn--ghost{
+  background: transparent;
+  border-color: rgba(255,255,255,0.18);
+  color: #fff;
+}
+.btn--ghost:hover{
+  border-color: rgba(255,255,255,0.35);
+  transform: translateY(-1px);
+}
+.btn--full{ width: 100%; }
+.btn--small{ padding: 10px 14px; border-radius: 10px; }
+
+/* Topbar */
+.topbar{
+  background: #07070b;
+  border-bottom: 1px solid var(--line);
+}
+.topbar__inner{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.topbar__msg{
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.topbar__cta{
+  font-size: 0.92rem;
+  color: #fff;
+  opacity: 0.95;
+}
+.topbar__cta:hover{ color: var(--red2); }
+
+/* Header */
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(11,11,15,0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header__inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+/* Brand */
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand__mark{
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,42,42,0.9), rgba(225,6,0,0.2) 60%),
+    linear-gradient(135deg, rgba(225,6,0,0.9), rgba(0,0,0,0.9));
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: var(--shadow-red);
+}
+.brand__mark--small{
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+.brand__text{
+  display: grid;
+  line-height: 1.05;
+}
+.brand__name{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.brand__sub{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 2.2px;
+  font-weight: 300;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Nav */
+.nav{
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nav__link{
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: .15s ease;
+}
+.nav__link:hover{
+  border-color: rgba(255,255,255,0.12);
+  color: #fff;
+}
+.nav__link--active{
+  border-color: rgba(225,6,0,0.45);
+  box-shadow: 0 0 18px rgba(225,6,0,0.18);
+  color: #fff;
+}
+
+.header__btn{ display: inline-flex; }
+
+/* Hero */
+.hero{
+  position: relative;
+  min-height: 82vh;
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+
+  /* Imagen de fondo local */
+  background:
+    radial-gradient(circle at 20% 20%, rgba(225,6,0,0.18), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(255,42,42,0.10), transparent 45%),
+    linear-gradient(180deg, rgba(11,11,15,0.6), rgba(11,11,15,0.92)),
+    url("../images/hero-bg.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.hero__overlay{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11,11,15,0.92) 0%, rgba(11,11,15,0.55) 55%, rgba(11,11,15,0.92) 100%);
+}
+.hero__inner{
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 22px;
+  padding: 56px 0;
+}
+.hero__kicker{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 10px;
+}
+.hero__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.6px;
+  margin-bottom: 12px;
+}
+.hero__lead{
+  color: rgba(255,255,255,0.82);
+  max-width: 58ch;
+  margin-bottom: 18px;
+}
+.hero__actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* Trust row */
+.hero__trust{
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.trust-item{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(16,16,24,0.45);
+  padding: 10px 12px;
+  border-radius: 14px;
+  min-width: 140px;
+}
+.trust-item__num{
+  display: block;
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.8px;
+}
+.trust-item__txt{
+  display: block;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Hero card */
+.hero__card{
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(10,10,15,0.70);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.45);
+  padding: 18px;
+  align-self: center;
+}
+.card__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.35rem;
+  margin-bottom: 8px;
+}
+.card__text{
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 12px;
+}
+.card__list{
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: rgba(255,255,255,0.85);
+}
+.card__note{
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-top: 10px;
+}
+
+/* Sections */
+.section{
+  padding: 62px 0;
+}
+.section--alt{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.section__head{
+  margin-bottom: 22px;
+}
+.section__head--row{
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.section__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+.section__subtitle{
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* Grids */
+.grid-3{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Feature cards */
+.feature{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(16,16,24,0.55);
+  padding: 18px;
+  border-radius: var(--radius);
+}
+.feature__icon{
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(225,6,0,0.16);
+  border: 1px solid rgba(225,6,0,0.25);
+  margin-bottom: 10px;
+}
+.feature__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+.feature__text{
+  color: rgba(255,255,255,0.78);
+}
+
+/* Discipline preview cards */
+.card{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+  padding: 18px;
+  border-radius: var(--radius);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(225,6,0,0.30);
+}
+.card__h{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+.card__p{
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 12px;
+}
+.card__link{
+  color: #fff;
+  font-weight: 700;
+}
+.card__link:hover{ color: var(--red2); }
+
+/* CTA Banner */
+.cta{
+  padding: 46px 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(225,6,0,0.20), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(255,42,42,0.12), transparent 55%),
+    rgba(12,12,18,1);
+  border-top: 1px solid var(--line);
+}
+.cta__inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cta__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+.cta__text{
+  color: rgba(255,255,255,0.80);
+}
+.cta__actions{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Footer */
+.footer{
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  background: #07070b;
+}
+.footer__inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.footer__brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.footer__name{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+}
+.footer__small{
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.footer__links{
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.footer__links a{
+  color: rgba(255,255,255,0.86);
+  font-weight: 600;
+  opacity: 0.9;
+}
+.footer__links a:hover{ color: var(--red2); }
+.footer__cta{
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+/* WhatsApp floating button */
+.wa-float{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: rgba(225,6,0,0.95);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45), var(--shadow-red);
+  transition: transform .15s ease, background .15s ease;
+}
+.wa-float:hover{
+  transform: translateY(-2px);
+  background: rgba(255,42,42,0.98);
+}
+.wa-float__icon{
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.22);
+}
+.wa-float__text{
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .header__btn{ display: none; }
+  .hero__inner{ grid-template-columns: 1fr; }
+  .hero{ min-height: auto; }
+  .grid-3{ grid-template-columns: 1fr; }
+  .cta__inner{ flex-direction: column; align-items: flex-start; }
+  .footer__cta{ justify-items: start; }
+  .nav{ overflow-x: auto; }
+}
+/* =========================
+   Disciplinas page extras
+   ========================= */
+
+.page-hero{
+  position: relative;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(225,6,0,0.18), transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(255,42,42,0.10), transparent 55%),
+    linear-gradient(180deg, rgba(12,12,18,0.9), rgba(7,7,11,1));
+}
+.page-hero__overlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.25), rgba(0,0,0,0.05), rgba(0,0,0,0.25));
+}
+.page-hero__inner{
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+  align-items: center;
+}
+.page-hero__kicker{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 8px;
+}
+.page-hero__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.page-hero__lead{
+  color: rgba(255,255,255,0.82);
+  max-width: 72ch;
+  margin-bottom: 14px;
+}
+.page-hero__actions{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Stats */
+.page-hero__stats{
+  display: grid;
+  gap: 12px;
+}
+.stat{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(16,16,24,0.55);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.stat__big{
+  display: block;
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+.stat__small{
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Discipline blocks */
+.disc{
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 18px;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+}
+.disc--reverse{
+  grid-template-columns: 1.05fr 0.95fr;
+}
+.disc--reverse .disc__media{ order: 2; }
+.disc--reverse .disc__content{ order: 1; }
+
+.disc__media{
+  min-height: 320px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.10);
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.disc__media::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.65));
+}
+
+/* Imágenes de fondo (ponlas en /images) */
+.disc__media--mma{
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(225,6,0,0.25), transparent 45%),
+    url("../images/mma.jpg");
+}
+.disc__media--bjj{
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(225,6,0,0.25), transparent 45%),
+    url("../images/jiujitsu.jpg");
+}
+.disc__media--nogi{
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(225,6,0,0.25), transparent 45%),
+    url("../images/nogi.jpg");
+}
+
+.disc__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.85rem;
+  margin-bottom: 8px;
+}
+.disc__text{
+  color: rgba(255,255,255,0.80);
+  margin-bottom: 12px;
+}
+
+.disc__grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.disc__box{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(16,16,24,0.45);
+  padding: 12px;
+  border-radius: var(--radius);
+}
+.disc__box h4{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+.disc__box ul{
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: rgba(255,255,255,0.85);
+}
+
+.disc__actions{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Responsive ajustes */
+@media (max-width: 980px){
+  .page-hero__inner{ grid-template-columns: 1fr; }
+  .disc, .disc--reverse{ grid-template-columns: 1fr; }
+  .disc--reverse .disc__media{ order: 0; }
+  .disc__grid{ grid-template-columns: 1fr; }
+  .disc__media{ min-height: 220px; }
+}
+/* =========================
+   Horarios page extras
+   ========================= */
+
+.page-hero--schedule{
+  background:
+    radial-gradient(circle at 20% 30%, rgba(225,6,0,0.20), transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(255,42,42,0.10), transparent 55%),
+    linear-gradient(180deg, rgba(12,12,18,0.92), rgba(7,7,11,1)),
+    url("../images/gym-bg.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Wrapper para scroll horizontal en móvil */
+.table-wrap{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+  border-radius: var(--radius2);
+  overflow-x: auto;
+  padding: 10px;
+}
+
+/* Tabla */
+.schedule{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px; /* para que en móvil haga scroll */
+}
+.schedule thead th{
+  text-align: left;
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-weight: 600;
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.22);
+}
+.schedule tbody td{
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.88);
+}
+
+.schedule__time{
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Separador */
+.schedule__break td{
+  text-align: center;
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.82);
+  background: rgba(225,6,0,0.08);
+}
+
+/* Tags */
+.tag{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  white-space: nowrap;
+}
+.tag--mma{
+  border-color: rgba(225,6,0,0.35);
+  box-shadow: 0 0 18px rgba(225,6,0,0.10);
+}
+.tag--bjj{
+  border-color: rgba(255,255,255,0.18);
+}
+.tag--nogi{
+  border-color: rgba(255,42,42,0.26);
+}
+
+/* Aviso */
+.notice{
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(225,6,0,0.22);
+  background: rgba(225,6,0,0.08);
+}
+.notice__icon{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+.notice__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+.notice__text{
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 10px;
+}
+
+/* Imagen del horario */
+.schedule-img{
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+}
+.schedule-img__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.schedule-img__sub{
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.schedule-img img{
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+/* =========================
+   Mobile polish (global + horarios)
+   Agregar al final del styles.css
+   ========================= */
+
+/* 1) Nav más usable en móvil */
+@media (max-width: 980px){
+  .nav{
+    gap: 10px;
+    padding-bottom: 6px;
+    scrollbar-width: none; /* Firefox */
+  }
+  .nav::-webkit-scrollbar{ display: none; } /* Chrome */
+  .nav__link{
+    padding: 8px 10px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+}
+
+/* 2) Botones: que no queden apretados */
+@media (max-width: 600px){
+  .btn{
+    width: 100%;
+  }
+  .hero__actions .btn,
+  .page-hero__actions .btn,
+  .cta__actions .btn{
+    width: 100%;
+  }
+  .hero__actions,
+  .page-hero__actions,
+  .cta__actions{
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Botón flotante WhatsApp: más compacto en móvil */
+  .wa-float{
+    right: 14px;
+    bottom: 14px;
+    padding: 12px 12px;
+  }
+  .wa-float__text{
+    display: none; /* solo icono para no tapar contenido */
+  }
+}
+
+/* 3) Horarios: tabla + tags optimizados en móvil */
+@media (max-width: 600px){
+  .table-wrap{
+    padding: 8px;
+  }
+
+  /* En móvil la tabla sigue siendo scrolleable */
+  .schedule{
+    min-width: 680px; /* asegura scroll horizontal sin romper */
+  }
+
+  .schedule thead th,
+  .schedule tbody td{
+    padding: 12px 10px;
+  }
+
+  .tag{
+    padding: 7px 9px;
+    font-size: 0.88rem;
+  }
+
+  /* Separador "Tarde" más delgado */
+  .schedule__break td{
+    padding: 10px 8px;
+  }
+}
+
+/* 4) Horarios: bloque de aviso mejor apilado */
+@media (max-width: 600px){
+  .notice{
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .notice__icon{
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* 5) Page hero stats en móvil (evita espacios raros) */
+@media (max-width: 600px){
+  .page-hero__stats{
+    grid-template-columns: 1fr;
+  }
+  .page-hero__inner{
+    gap: 14px;
+  }
+}
+/* =========================
+   Precios page extras
+   ========================= */
+
+.page-hero--pricing{
+  background:
+    radial-gradient(circle at 20% 30%, rgba(225,6,0,0.22), transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(255,42,42,0.10), transparent 55%),
+    linear-gradient(180deg, rgba(12,12,18,0.92), rgba(7,7,11,1));
+}
+
+/* Grid de precios */
+.pricing-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.price-card{
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.price-card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(225,6,0,0.28);
+}
+
+.price-card__top{ margin-bottom: 12px; }
+.price-card__name{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.45rem;
+  margin-bottom: 6px;
+}
+.price-card__price{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 0.6px;
+  font-size: 2.1rem;
+  line-height: 1.0;
+  margin-bottom: 6px;
+}
+.price-card__unit{
+  font-size: 1rem;
+  color: var(--muted);
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-weight: 600;
+}
+.price-card__note{
+  color: rgba(255,255,255,0.78);
+}
+
+.price-card__list{
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 14px;
+  color: rgba(255,255,255,0.88);
+}
+.price-card__bottom{ display: grid; gap: 10px; }
+.price-card__fine{
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Destacado */
+.price-card--featured{
+  border-color: rgba(225,6,0,0.38);
+  box-shadow: 0 0 28px rgba(225,6,0,0.14);
+  background:
+    radial-gradient(circle at 30% 10%, rgba(225,6,0,0.18), transparent 45%),
+    rgba(14,14,20,0.55);
+}
+.price-card__badge{
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(225,6,0,0.95);
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+/* Reglas / políticas */
+.rules{
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+}
+.rules__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+.rules__grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.rule{
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(16,16,24,0.45);
+  padding: 12px;
+}
+.rule h4{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+.rule p{ color: rgba(255,255,255,0.82); }
+
+.rules__cta{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* FAQ */
+.faq{
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+}
+.faq__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+.faq__item{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(16,16,24,0.45);
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-top: 10px;
+}
+.faq__item summary{
+  cursor: pointer;
+  font-weight: 900;
+  color: rgba(255,255,255,0.92);
+}
+.faq__item p{
+  margin-top: 8px;
+  color: rgba(255,255,255,0.82);
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .pricing-grid{ grid-template-columns: 1fr; }
+  .rules__grid{ grid-template-columns: 1fr; }
+}
+@media (max-width: 600px){
+  .rules__cta .btn{ width: 100%; }
+}
+/* =========================
+   Contacto page extras
+   ========================= */
+
+.page-hero--contact{
+  background:
+    radial-gradient(circle at 20% 30%, rgba(225,6,0,0.22), transparent 45%),
+    radial-gradient(circle at 80% 35%, rgba(255,42,42,0.10), transparent 55%),
+    linear-gradient(180deg, rgba(12,12,18,0.92), rgba(7,7,11,1)),
+    url("../images/contact-bg.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Grid de tarjetas */
+.contact-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.contact-card{
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+  padding: 18px;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.contact-card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(225,6,0,0.28);
+}
+.contact-card__icon{
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  background: rgba(225,6,0,0.14);
+  border: 1px solid rgba(225,6,0,0.24);
+}
+.contact-card__title{
+  font-family: "Oswald", system-ui, sans-serif;
+  letter-spacing: 1px;
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+.contact-card__text{
+  color: rgba(255,255,255,0.80);
+  margin-bottom: 12px;
+}
+.contact-card__fine{
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Acciones arriba del mapa */
+.map-actions{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Contenedor mapa */
+.map-container{
+  margin-top: 14px;
+  border-radius: var(--radius2);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(14,14,20,0.55);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.35);
+}
+
+/* Nota bajo el mapa */
+.map-note{
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(16,16,24,0.45);
+}
+.map-note__icon{
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(225,6,0,0.12);
+  border: 1px solid rgba(225,6,0,0.22);
+}
+.map-note__text{
+  color: rgba(255,255,255,0.82);
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .contact-grid{ grid-template-columns: 1fr; }
+}
+@media (max-width: 600px){
+  .map-actions .btn{ width: 100%; }
+}
+/* =========================
+   Botón llamar (Contacto)
+   ========================= */
+
+.contact-card__actions{
+  display: grid;
+  gap: 10px;
+}
+/* =========================
+   Mobile polish: CONTACTO (botones)
+   ========================= */
+
+/* En móvil: botones del hero en columna, ancho completo */
+@media (max-width: 600px){
+  .page-hero__actions{
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  /* En contacto sí queremos full-width */
+  .page-hero--contact .page-hero__actions .btn{
+    width: 100%;
+  }
+
+  /* Botones un poco más compactos en móvil */
+  .page-hero--contact .btn{
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+}
+
+/* En pantallas medianas: si caben 2 por fila, bonito */
+@media (min-width: 601px) and (max-width: 980px){
+  .page-hero--contact .page-hero__actions{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  /* WhatsApp ocupa toda la primera fila (más importante) */
+  .page-hero--contact .page-hero__actions .btn--primary{
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tarjeta WhatsApp: botones apilados siempre (ya lo pusimos) */
+@media (max-width: 600px){
+  .contact-card__actions .btn{
+    width: 100%;
+  }
+}
+/* =========================
+   FIX: Contacto móvil (botones cortados + wa flotante)
+   ========================= */
+
+@media (max-width: 600px){
+  /* 1) En móvil, los headers en fila deben apilarse */
+  .section__head--row{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* 2) Botones del bloque de mapa: full width y sin salirse */
+  .map-actions{
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .map-actions .btn{
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;       /* permite que el texto se parta si hace falta */
+    text-align: center;
+  }
+
+  /* 3) Evita que el botón flotante tape contenido abajo */
+  main{
+    padding-bottom: 96px; /* espacio para el botón flotante */
+  }
+
+  /* 4) Botón flotante: respeta safe-area (iPhone) y que no quede tan encima */
+  .wa-float{
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    right: 14px;
+  }
+}
+
+.page-hero__actions{
+  margin-bottom: 18px; /* separa botones del bloque de abajo */
+}
+
+.page-hero__stats{
+  margin-top: 6px; /* respiración extra */
+}
+
+/* En móvil suele necesitar un poquito más */
+@media (max-width: 600px){
+  .page-hero__actions{
+    margin-bottom: 22px;
+  }
+  .page-hero__stats{
+    margin-top: 10px;
+  }
+}
